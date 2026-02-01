@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Arya! 🎉❤️</title>
+<style>
+    body{
+        margin:0;
+        padding:0;
+        font-family:'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #ffd1e8, #ffe6f0);
+        overflow: hidden;
+        text-align:center;
+    }
+
+    h1, h2, p{
+        color: #ff2f75;
+    }
+
+    #introBox, #surpriseBox{
+        width: 85%;
+        margin:auto;
+        margin-top:80px;
+        display:block;
+        animation:fadeIn 2s;
+    }
+
+    #surpriseBox{
+        display:none;
+    }
+
+    button{
+        font-size: 22px;
+        padding:12px 28px;
+        margin:15px;
+        border:none;
+        border-radius:12px;
+        cursor:pointer;
+        background:#ff2f75;
+        color:white;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#ff4fa0;
+    }
+
+    .heart{
+        position:fixed;
+        font-size:25px;
+        animation: float 4s linear;
+    }
+
+    @keyframes float{
+        0%{transform:translateY(0); opacity:1;}
+        100%{transform:translateY(-200px); opacity:0;}
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:translateY(30px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    /* Confetti style */
+    .confetti{
+        position:fixed;
+        width:10px;
+        height:10px;
+        background-color: #ff3f80;
+        top:0;
+        opacity:0.7;
+        animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall{
+        0% {transform: translateY(0) rotate(0deg);}
+        100% {transform: translateY(100vh) rotate(360deg);}
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/4ql7ok.mp3" type="audio/mpeg">
+</audio>
+<script>
+document.addEventListener("click",()=>{document.getElementById("bgMusic").play();});
+</script>
+
+<!-- Floating hearts -->
+<script>
+function createHearts(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.top="100vh";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+    heart.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+}
+setInterval(createHearts,300);
+</script>
+
+<!-- Confetti -->
+<script>
+function createConfetti(){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.backgroundColor=`hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+}
+setInterval(createConfetti,150);
+</script>
+
+<!-- INTRO -->
+<div id="introBox">
+    <h1>Hey Arya! 🎉💖</h1>
+    <p style="font-size:22px; line-height:30px;">
+        Aaj ka din sirf tumhare liye special hai… 🥰  
+        Har pal tumhari muskaan ke saath meri duniya bright ho jaati hai. 🌸<br><br>
+        Tumhari khushi meri priority hai, aur aaj main chahunga  
+        ki tum sirf smile karte raho 💞<br><br>
+        Swaroop ki taraf se ek chhota sa surprise ready hai!  
+    </p>
+    <button onclick="openSurprise()">Open Your Surprise 🎁</button>
+</div>
+
+<!-- SURPRISE -->
+<div id="surpriseBox">
+    <h2>Happy Birthday Arya! 💖🎂</h2>
+    <p style="font-size:22px; line-height:30px;">
+        Arya… tum meri zindagi ka sabse khubsurat hissa ho ❤️  
+        Tumhare bina sab adhoora hai…<br><br>
+        Aaj tumhare liye main bas itna kehna chahta hoon:  
+        May your life be full of smiles, love, laughter, and endless happiness. 🌹<br><br>
+        Tum meri duniya ho, meri khushi ho, aur mera sab kuch ho… 💞
+    </p>
+    <div style="margin-top:40px; font-size:50px;">
+        💖🎂💞🎉💖
+    </div>
+</div>
+
+<script>
+function openSurprise(){
+    document.getElementById("introBox").style.display="none";
+    document.getElementById("surpriseBox").style.display="block";
+}
+</script>
+
+</body>
+</html>
